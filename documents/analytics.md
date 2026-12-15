@@ -114,6 +114,7 @@ The `source` is the screen the player was opened from: `home` or `saved_status`.
 
 | Event | Properties | When it is sent |
 |---|---|---|
+| `clicked_media_download` | `media_type`, `source` | The download button is tapped |
 | `completed_media_download` | `media_type`, `source` | A download completes |
 
 The `source` is where the download was started: `home` for the Home screen, or `viewer` for the media player.

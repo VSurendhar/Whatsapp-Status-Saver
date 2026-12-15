@@ -108,15 +108,18 @@ class AppAnalytics @Inject constructor(firebaseAnalyticsClient: FirebaseAnalytic
 
     // ---- Downloads ----
 
-    fun trackMediaDownloadCompleted(mediaType: MediaType, source: DownloadSource) {
-        track(
-            AnalyticsEvents.COMPLETED_MEDIA_DOWNLOAD,
-            mapOf(
-                AnalyticsProperties.MEDIA_TYPE to mediaType.name.lowercase(),
-                AnalyticsProperties.SOURCE to source.analyticsName
-            )
-        )
+    fun trackMediaDownloadClicked(mediaType: MediaType, source: DownloadSource) {
+        track(AnalyticsEvents.CLICKED_MEDIA_DOWNLOAD, downloadProperties(mediaType, source))
     }
+
+    fun trackMediaDownloadCompleted(mediaType: MediaType, source: DownloadSource) {
+        track(AnalyticsEvents.COMPLETED_MEDIA_DOWNLOAD, downloadProperties(mediaType, source))
+    }
+
+    private fun downloadProperties(mediaType: MediaType, source: DownloadSource) = mapOf(
+        AnalyticsProperties.MEDIA_TYPE to mediaType.name.lowercase(),
+        AnalyticsProperties.SOURCE to source.analyticsName
+    )
 
     // ---- Onboarding dialog ----
 

@@ -254,6 +254,7 @@ class AudioVideoPlayerViewModel @Inject constructor(
     }
 
     fun onDownloadClick(mediaFile: MediaFile) {
+        appAnalytics.trackMediaDownloadClicked(mediaFile.mediaType, DownloadSource.VIEWER)
         viewModelScope.launch {
             updateUiState { copy(downloadState = DownloadState.DOWNLOADING) }
 

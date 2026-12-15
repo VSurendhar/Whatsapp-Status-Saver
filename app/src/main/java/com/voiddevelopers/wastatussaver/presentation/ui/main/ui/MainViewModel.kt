@@ -220,6 +220,10 @@ class MainViewModel @Inject constructor(
             }
 
             is Event.OnDownloadClick -> {
+                appAnalytics.trackMediaDownloadClicked(
+                    event.mediaFile.mediaType,
+                    DownloadSource.HOME
+                )
                 saveMediaFile(event.mediaFile)
             }
 

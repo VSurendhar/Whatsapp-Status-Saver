@@ -13,6 +13,7 @@ object AnalyticsEvents {
     const val CLOSED_SAVED_STATUS_SCREEN = "closed_saved_status_screen"
     const val VIEWED_MEDIA_TAB = "viewed_media_tab"
 
+    const val CLICKED_MEDIA_DOWNLOAD = "clicked_media_download"
     const val COMPLETED_MEDIA_DOWNLOAD = "completed_media_download"
 
     const val CHANGED_TITLE = "changed_title"
