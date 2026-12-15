@@ -1,6 +1,7 @@
 package com.voiddevelopers.wastatussaver.di.module
 
 import android.content.Context
+import com.voiddevelopers.wastatussaver.core.analytics.FirebaseAnalyticsClient
 import com.voiddevelopers.wastatussaver.data.prefdatastoremanager.DataStorePreferenceManager
 import com.voiddevelopers.wastatussaver.data.prefdatastoremanager.DataStorePreferenceManagerImpl
 import dagger.Module
@@ -18,4 +19,10 @@ object AppModule {
     @Singleton
     fun provideDataStoreManager(@ApplicationContext context: Context): DataStorePreferenceManager =
         DataStorePreferenceManagerImpl(context)
+
+    @Provides
+    @Singleton
+    fun provideFirebaseAnalyticsClient(
+        @ApplicationContext context: Context
+    ): FirebaseAnalyticsClient = FirebaseAnalyticsClient(context)
 }

@@ -30,6 +30,7 @@ All analytics code is in the [`core/analytics`](../app/src/main/java/com/voiddev
 | `AnalyticsEvents` | Event names |
 | `AnalyticsProperties` | Property names |
 | `Analytics` | Interface for analytics providers |
+| `FirebaseAnalyticsClient` | Firebase Analytics implementation of `Analytics` |
 | `AppLifecycleTracker` | Reports when the app enters or leaves the foreground |
 
 ## Super properties
