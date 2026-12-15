@@ -11,6 +11,7 @@ plugins {
     alias(libs.plugins.protobuf)
     alias(libs.plugins.ksp)
     alias(libs.plugins.ktlint)
+    alias(libs.plugins.google.services)
 }
 
 val secretsProperties = Properties()
@@ -127,6 +128,7 @@ dependencies {
     implementation(libs.dagger.hilt)
     implementation(libs.hilt.compose.navigation)
     kapt(libs.dagger.kapt)
+    kapt(libs.kotlin.metadata.jvm)
     //  Data Store
     implementation(libs.androidx.datastore.preferences)
 
@@ -149,4 +151,8 @@ dependencies {
     // Compose Navigation
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.compose.animation)
+
+    // Analytics
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
 }
