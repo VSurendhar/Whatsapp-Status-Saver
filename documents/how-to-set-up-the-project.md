@@ -24,16 +24,13 @@
 
 ## Configure secrets
 
-Debug builds work without this step. For analytics and release builds, create `secrets.properties` in the project root:
+Debug builds work without this step. For release builds, create `secrets.properties` in the project root:
 
 ```properties
-mixpanel_token=your_mixpanel_project_token
 SIGNING_KEY_ALIAS=your_key_alias
 SIGNING_KEY_PASS=your_key_password
 SIGNING_STORE_PASS=your_keystore_password
 ```
-
-If `mixpanel_token` is not set, the app does not crash, but Mixpanel analytics fails silently and no events are recorded.
 
 ## Build a release
 

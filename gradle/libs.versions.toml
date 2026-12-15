@@ -27,7 +27,6 @@ protoc = "3.21.7"
 protobufPlugin = "0.9.5"
 protobufJavalite = "4.33.2"
 composeAnimation = "1.6.8"
-mixpanel = "8.2.0"
 ktlintGradle = "14.2.0"
 ktlint = "1.8.0"
 
@@ -72,7 +71,6 @@ kotlinx-serialization-proto = { module = "org.jetbrains.kotlinx:kotlinx-serializ
 protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protobufJavalite" }
 protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protoc" }
 androidx-compose-animation = { module = "androidx.compose.animation:animation", version.ref = "composeAnimation" }
-mixpanel-android = { module = "com.mixpanel.android:mixpanel-android", version.ref = "mixpanel" }
 
 
 [plugins]

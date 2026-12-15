@@ -1,7 +1,7 @@
 package com.voiddevelopers.wastatussaver.core.analytics
 
 /**
- * Contract every analytics client (Mixpanel, Firebase, ...) must implement.
+ * Contract every analytics client (e.g. Firebase) must implement.
  */
 interface Analytics {
 

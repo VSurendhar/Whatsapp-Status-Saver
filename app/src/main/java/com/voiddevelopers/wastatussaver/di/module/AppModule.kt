@@ -1,8 +1,6 @@
 package com.voiddevelopers.wastatussaver.di.module
 
 import android.content.Context
-import com.voiddevelopers.wastatussaver.BuildConfig
-import com.voiddevelopers.wastatussaver.core.analytics.MixpanelAnalytics
 import com.voiddevelopers.wastatussaver.data.prefdatastoremanager.DataStorePreferenceManager
 import com.voiddevelopers.wastatussaver.data.prefdatastoremanager.DataStorePreferenceManagerImpl
 import dagger.Module
@@ -20,9 +18,4 @@ object AppModule {
     @Singleton
     fun provideDataStoreManager(@ApplicationContext context: Context): DataStorePreferenceManager =
         DataStorePreferenceManagerImpl(context)
-
-    @Provides
-    @Singleton
-    fun provideMixpanelAnalytics(@ApplicationContext context: Context): MixpanelAnalytics =
-        MixpanelAnalytics(context, BuildConfig.MIXPANEL_TOKEN)
 }

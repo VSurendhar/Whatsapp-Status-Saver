@@ -52,7 +52,7 @@ The application maintains a clean and professional directory structure within yo
 * 💉 **Hilt**: Dependency injection across the app.
 * ▶️ **Media3 ExoPlayer**: In-app video and audio playback.
 * 🖼️ **Coil**: Image loading and video thumbnails.
-* 📊 **Mixpanel**: Usage analytics, behind a common interface so other clients can be added.
+* 📊 **Analytics Abstraction**: Usage analytics behind a common interface so clients such as Firebase Analytics can be plugged in cleanly.
 * 🔒 **Privacy-First**: Your media stays on-device and is never uploaded by the app; only usage analytics are sent.
 
 ---
