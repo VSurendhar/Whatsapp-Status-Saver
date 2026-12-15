@@ -13,9 +13,12 @@ import javax.inject.Singleton
  * Each named function builds its event's properties and calls [track].
  */
 @Singleton
-class AppAnalytics @Inject constructor(firebaseAnalyticsClient: FirebaseAnalyticsClient) {
+class AppAnalytics @Inject constructor(
+    mixpanelAnalytics: MixpanelAnalytics,
+    firebaseAnalyticsClient: FirebaseAnalyticsClient
+) {
 
-    private val clients: List<Analytics> = listOf(firebaseAnalyticsClient)
+    private val clients: List<Analytics> = listOf(mixpanelAnalytics, firebaseAnalyticsClient)
 
     fun init() {
         clients.forEach { it.init() }

@@ -38,6 +38,12 @@ android {
         versionName = "2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField(
+            "String",
+            "MIXPANEL_TOKEN",
+            "\"${secretsProperties.getProperty("mixpanel_token", "")}\""
+        )
     }
 
     signingConfigs {
@@ -155,4 +161,5 @@ dependencies {
     // Analytics
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
+    implementation(libs.mixpanel.android)
 }

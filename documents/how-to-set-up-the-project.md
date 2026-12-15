@@ -43,13 +43,16 @@ All Gradle builds—including `assembleDebug` and `assembleRelease`—will fail 
 
 ## Configure secrets
 
-Debug builds work without `secrets.properties`. For release builds, create `secrets.properties` in the project root:
+Debug builds work without `secrets.properties`. For Mixpanel analytics and release builds, create `secrets.properties` in the project root:
 
 ```properties
+mixpanel_token=your_mixpanel_project_token
 SIGNING_KEY_ALIAS=your_key_alias
 SIGNING_KEY_PASS=your_key_password
 SIGNING_STORE_PASS=your_keystore_password
 ```
+
+If `mixpanel_token` is not set, the app does not crash, but Mixpanel analytics fails silently and no Mixpanel events are recorded.
 
 ## Build a release
 

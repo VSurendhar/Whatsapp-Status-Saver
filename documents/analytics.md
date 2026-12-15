@@ -1,6 +1,9 @@
 # Analytics
 
-WaStatusSaver uses an analytics abstraction layer (ready for providers such as Firebase Analytics) to understand how people use the app. This document explains which events the app sends, when it sends them, and what information comes with them.
+WaStatusSaver uses [Mixpanel](https://mixpanel.com/) and Firebase Analytics behind an analytics abstraction layer to understand how people use the app. This document explains which events the app sends, when it sends them, and what information comes with them.
+
+> [!NOTE]
+> Mixpanel analytics needs a Mixpanel token. If the token is not set, the app does not crash and keeps working normally, but Mixpanel fails silently and no Mixpanel events are recorded. See [Configure secrets](how-to-set-up-the-project.md#configure-secrets) to set the token.
 
 ## Contents
 
@@ -30,6 +33,7 @@ All analytics code is in the [`core/analytics`](../app/src/main/java/com/voiddev
 | `AnalyticsEvents` | Event names |
 | `AnalyticsProperties` | Property names |
 | `Analytics` | Interface for analytics providers |
+| `MixpanelAnalytics` | Mixpanel implementation of `Analytics` |
 | `FirebaseAnalyticsClient` | Firebase Analytics implementation of `Analytics` |
 | `AppLifecycleTracker` | Reports when the app enters or leaves the foreground |
 
