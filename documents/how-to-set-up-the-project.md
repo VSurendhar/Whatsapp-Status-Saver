@@ -15,16 +15,35 @@
    git clone https://github.com/VSurendhar/Whatsapp-Status-Saver.git
    ```
 
-2. Open the `Whatsapp-Status-Saver` folder in Android Studio and let Gradle sync.
-3. Run the `app` configuration, or build from the command line:
+2. Add `google-services.json` (see [Configure Firebase](#configure-firebase) below).
+3. Open the `Whatsapp-Status-Saver` folder in Android Studio and let Gradle sync.
+4. Run the `app` configuration, or build from the command line:
 
    ```bash
    ./gradlew assembleDebug
    ```
 
+## Configure Firebase
+
+The project uses Firebase Analytics via the Google Services Gradle plugin (`com.google.gms.google-services`), which is applied to the `app` module.
+
+1. In the [Firebase Console](https://console.firebase.google.com/), register or select your Android app with package name `com.voiddevelopers.wastatussaver`.
+2. Download `google-services.json` and place it in `app/google-services.json` (or `app/src/google-services.json`).
+
+### Why it is required
+
+During the build, the Google Services plugin parses `google-services.json` and generates the Android string resources (`google_app_id`, `gcm_defaultSenderId`, etc.) that Firebase Analytics needs to identify your Firebase project and initialize at runtime.
+
+### What happens if it is missing
+
+All Gradle builds—including `assembleDebug` and `assembleRelease`—will fail at the `:app:processDebugGoogleServices` (or `:app:processReleaseGoogleServices`) task with an error stating that `google-services.json` is missing from the module's root/source directories.
+
+> [!NOTE]
+> `google-services.json` is ignored by Git in `.gitignore`. Do not commit it to the repository.
+
 ## Configure secrets
 
-Debug builds work without this step. For release builds, create `secrets.properties` in the project root:
+Debug builds work without `secrets.properties`. For release builds, create `secrets.properties` in the project root:
 
 ```properties
 SIGNING_KEY_ALIAS=your_key_alias
@@ -41,4 +60,4 @@ Place the keystore in the project root as `waStatusSaver.jks`, then run:
 ./gradlew bundleRelease     # App Bundle
 ```
 
-Do not commit `secrets.properties` or the keystore.
+Do not commit `secrets.properties`, `google-services.json`, or the keystore.
