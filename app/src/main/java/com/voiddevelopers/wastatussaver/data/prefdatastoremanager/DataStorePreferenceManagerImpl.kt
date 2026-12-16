@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -14,6 +15,8 @@ class DataStorePreferenceManagerImpl(private val context: Context) : DataStorePr
     companion object DataStoreKeys {
         val KEY_SHOULD_SHOW_ONBOARDING_UI = booleanPreferencesKey("key.should.show.onboarding.ui")
         val KEY_PREFERRED_TITLE = stringPreferencesKey("key.preferred.title")
+        val KEY_ACCEPTED_POLICY_VERSION = intPreferencesKey("key.accepted.policy.version")
+        const val CURRENT_POLICY_VERSION = 2
     }
 
     private val preferenceName = "WhatsappAppStatusSaver"

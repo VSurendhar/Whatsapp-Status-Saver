@@ -98,6 +98,7 @@ import com.voiddevelopers.wastatussaver.R
 import com.voiddevelopers.wastatussaver.core.analytics.PlayerSource
 import com.voiddevelopers.wastatussaver.core.analytics.StorageAccessDeniedReason
 import com.voiddevelopers.wastatussaver.data.utils.Constants
+import com.voiddevelopers.wastatussaver.data.utils.LifecycleAwareEventCallBacks
 import com.voiddevelopers.wastatussaver.data.utils.createColoredString
 import com.voiddevelopers.wastatussaver.data.utils.extentions.valueOrDefault
 import com.voiddevelopers.wastatussaver.data.utils.extentions.valueOrEmptyString
@@ -113,6 +114,7 @@ import com.voiddevelopers.wastatussaver.navigation.Screens
 import com.voiddevelopers.wastatussaver.presentation.theme.WaStatusSaverTheme
 import com.voiddevelopers.wastatussaver.presentation.theme.gray
 import com.voiddevelopers.wastatussaver.presentation.ui.main.dialog.OnBoardingDialog
+import com.voiddevelopers.wastatussaver.presentation.ui.main.dialog.PolicyUpdateBottomSheet
 import com.voiddevelopers.wastatussaver.presentation.ui.player.ui.PlayerActivity
 import com.voiddevelopers.wastatussaver.presentation.ui.player.ui.videoAudioPlayerRoot.DownloadState
 import java.net.URLEncoder
@@ -133,6 +135,11 @@ fun MainScreen(uiState: StateFlow<UiState?>, onEvent: (Event) -> Unit, navigate:
     val context = LocalContext.current
 
     val state by uiState.collectAsStateWithLifecycle()
+    var hidePolicySheetForReview by remember { mutableStateOf(false) }
+
+    LifecycleAwareEventCallBacks(onResume = {
+        hidePolicySheetForReview = false
+    })
 
     LaunchedEffect(drawerState) {
         snapshotFlow { drawerState.currentValue }
@@ -229,6 +236,25 @@ fun MainScreen(uiState: StateFlow<UiState?>, onEvent: (Event) -> Unit, navigate:
             }
         }
     )
+
+    if (state?.shouldShowOnBoardingUi == false &&
+        state?.shouldShowPolicyUpdateSheet == true &&
+        !hidePolicySheetForReview
+    ) {
+        PolicyUpdateBottomSheet(
+            onReviewPolicyClick = {
+                hidePolicySheetForReview = true
+                val encodedUrl = URLEncoder.encode(
+                    Constants.PRIVACY_POLICY_URL,
+                    StandardCharsets.UTF_8.toString()
+                )
+                navigate("${Screens.WebView.route}/$encodedUrl")
+            },
+            onProceedClick = {
+                onEvent(Event.OnPolicyAccepted)
+            }
+        )
+    }
 }
 
 @Composable
@@ -460,7 +486,7 @@ fun DrawerContent(
                 onBtnClick = {
                     onOptionClick(DrawerOption.PRIVACY_POLICY)
                     val encodedUrl = URLEncoder.encode(
-                        "https://vsurendhar.github.io/WaStatusSaver_PrivacyPolicy/",
+                        Constants.PRIVACY_POLICY_URL,
                         StandardCharsets.UTF_8.toString()
                     )
                     navigate("${Screens.WebView.route}/$encodedUrl")

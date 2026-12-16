@@ -14,6 +14,7 @@ data class UiState(
     val selectionMode: SelectionMode? = null,
     val currentMediaType: MediaType? = null,
     val shouldShowOnBoardingUi: Boolean? = null,
+    val shouldShowPolicyUpdateSheet: Boolean = false,
     val hasSafAccessPermission: Boolean = false,
     val mediaFiles: List<MediaFile> = emptyList()
 )

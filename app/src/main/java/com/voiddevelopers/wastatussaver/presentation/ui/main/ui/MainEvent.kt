@@ -20,6 +20,7 @@ sealed interface Event {
     data class OnDownloadClick(val mediaFile: MediaFile) : Event
     data class OnDrawerOptionClick(val option: DrawerOption) : Event
     data class OnDrawerStateChanged(val isOpen: Boolean) : Event
+    data object OnPolicyAccepted : Event
 }
 
 /** Options shown in the navigation drawer. [analyticsName] is the value sent to analytics. */

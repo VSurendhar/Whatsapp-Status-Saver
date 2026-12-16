@@ -7,6 +7,8 @@ import com.voiddevelopers.wastatussaver.core.analytics.DownloadSource
 import com.voiddevelopers.wastatussaver.core.analytics.MediaTabSource
 import com.voiddevelopers.wastatussaver.core.analytics.OnboardingSource
 import com.voiddevelopers.wastatussaver.data.prefdatastoremanager.DataStorePreferenceManager
+import com.voiddevelopers.wastatussaver.data.prefdatastoremanager.DataStorePreferenceManagerImpl.DataStoreKeys.CURRENT_POLICY_VERSION
+import com.voiddevelopers.wastatussaver.data.prefdatastoremanager.DataStorePreferenceManagerImpl.DataStoreKeys.KEY_ACCEPTED_POLICY_VERSION
 import com.voiddevelopers.wastatussaver.data.prefdatastoremanager.DataStorePreferenceManagerImpl.DataStoreKeys.KEY_PREFERRED_TITLE
 import com.voiddevelopers.wastatussaver.data.prefdatastoremanager.DataStorePreferenceManagerImpl.DataStoreKeys.KEY_SHOULD_SHOW_ONBOARDING_UI
 import com.voiddevelopers.wastatussaver.domain.model.MediaFile
@@ -52,12 +54,14 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch {
             val preferredTitle = getPreferredTitle()
             val shouldShowOnBoardingUi = shouldShowOnBoardingUi()
+            val shouldShowPolicyUpdateSheet = shouldShowPolicyUpdateSheet()
             val appInstalled = getAppInstalledStatus(preferredTitle)
             val hasSafAccessPermission = hasSafAccessPermission(appInstalled, preferredTitle)
             _uiState.value = UiState(
                 title = preferredTitle,
                 appInstalled = appInstalled,
                 shouldShowOnBoardingUi = shouldShowOnBoardingUi,
+                shouldShowPolicyUpdateSheet = shouldShowPolicyUpdateSheet,
                 hasSafAccessPermission = hasSafAccessPermission,
                 selectionMode = SelectionMode.SINGLE_SELECT,
                 currentMediaType = MediaType.IMAGE,
@@ -84,6 +88,12 @@ class MainViewModel @Inject constructor(
             KEY_SHOULD_SHOW_ONBOARDING_UI,
             defaultValue = true
         ).first()
+
+    private suspend fun shouldShowPolicyUpdateSheet(): Boolean =
+        dataStorePreferenceManager.getPreference(
+            KEY_ACCEPTED_POLICY_VERSION,
+            defaultValue = 0
+        ).first() < CURRENT_POLICY_VERSION
 
     suspend fun getPreferredTitle(): Title {
         val preferredId = try {
@@ -238,6 +248,16 @@ class MainViewModel @Inject constructor(
                     appAnalytics.trackNavDrawerClosed()
                 }
             }
+
+            is Event.OnPolicyAccepted -> {
+                viewModelScope.launch {
+                    _uiState.update { it?.copy(shouldShowPolicyUpdateSheet = false) }
+                    dataStorePreferenceManager.putPreference(
+                        KEY_ACCEPTED_POLICY_VERSION,
+                        CURRENT_POLICY_VERSION
+                    )
+                }
+            }
         }
     }
 
@@ -245,11 +265,13 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch {
             val preferredTitle = getPreferredTitle()
             val shouldShowOnBoardingUi = shouldShowOnBoardingUi()
+            val shouldShowPolicyUpdateSheet = shouldShowPolicyUpdateSheet()
             val appInstalled = getAppInstalledStatus(preferredTitle)
             val hasSafAccessPermission = hasSafAccessPermission(appInstalled, preferredTitle)
             _uiState.update { current ->
                 val updated = current?.copy(
                     shouldShowOnBoardingUi = shouldShowOnBoardingUi,
+                    shouldShowPolicyUpdateSheet = shouldShowPolicyUpdateSheet,
                     hasSafAccessPermission = hasSafAccessPermission,
                     appInstalled = appInstalled,
                     mediaFiles = if (hasSafAccessPermission && !shouldShowOnBoardingUi &&

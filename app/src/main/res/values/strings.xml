@@ -20,4 +20,9 @@
     <string name="no_status_des">No status files available. Please view the status completely in **%1$s**, then return here to save it.</string>
     <string name="no_status_files_available">No Status Files Available</string>
     <string name="title_activity_player">PlayerActivity</string>
+    <string name="policy_updated_title">Privacy Policy Updated</string>
+    <string name="policy_updated_message">Policy has been updated. Please review it before proceeding further.</string>
+    <string name="review_privacy_policy">Review Privacy Policy</string>
+    <string name="policy_agree_checkbox">I agree to the privacy policy.</string>
+    <string name="continue_action">Continue</string>
 </resources>
