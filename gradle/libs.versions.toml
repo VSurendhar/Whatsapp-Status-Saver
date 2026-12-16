@@ -32,6 +32,7 @@ ktlint = "1.8.0"
 mixpanel = "8.2.0"
 googleServices = "4.6.0"
 firebaseBom = "35.2.0"
+firebaseCrashlyticsGradle = "3.0.8"
 
 ksp = "2.3.15"
 
@@ -77,6 +78,7 @@ protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protoc
 androidx-compose-animation = { module = "androidx.compose.animation:animation", version.ref = "composeAnimation" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
+firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics" }
 mixpanel-android = { module = "com.mixpanel.android:mixpanel-android", version.ref = "mixpanel" }
 
 
@@ -89,3 +91,4 @@ protobuf = { id = "com.google.protobuf", version.ref = "protobufPlugin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsGradle" }
