@@ -25,4 +25,5 @@
     <string name="review_privacy_policy">Review Privacy Policy</string>
     <string name="policy_agree_checkbox">I agree to the privacy policy.</string>
     <string name="continue_action">Continue</string>
+    <string name="save_failed">Couldn\'t save. Check your phone\'s free storage.</string>
 </resources>

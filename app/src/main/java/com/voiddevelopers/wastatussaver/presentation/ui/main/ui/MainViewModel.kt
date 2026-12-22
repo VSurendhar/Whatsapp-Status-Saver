@@ -293,10 +293,17 @@ class MainViewModel @Inject constructor(
     fun saveMediaFile(mediaFile: MediaFile) {
         viewModelScope.launch {
             mediaFile.downloadState = DownloadState.DOWNLOADING
-            statusesManagerUseCase.saveMediaFile(mediaFile, onSaveCompleted = {
-                mediaFile.downloadState = DownloadState.DOWNLOADED
-                appAnalytics.trackMediaDownloadCompleted(mediaFile.mediaType, DownloadSource.HOME)
-            })
+            val saved = statusesManagerUseCase.saveMediaFile(
+                mediaFile = mediaFile,
+                onSaveCompleted = {
+                    mediaFile.downloadState = DownloadState.DOWNLOADED
+                    appAnalytics.trackMediaDownloadCompleted(
+                        mediaFile.mediaType,
+                        DownloadSource.HOME
+                    )
+                }
+            )
+            if (!saved) mediaFile.downloadState = DownloadState.NOT_DOWNLOADED
         }
     }
 

@@ -10,6 +10,9 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.widget.Toast
+import com.voiddevelopers.wastatussaver.R
+import com.voiddevelopers.wastatussaver.core.crashlytics.CrashReporter
 import com.voiddevelopers.wastatussaver.domain.model.AudioFile
 import com.voiddevelopers.wastatussaver.domain.model.ImageFile
 import com.voiddevelopers.wastatussaver.domain.model.MediaFile
@@ -21,22 +24,35 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.FileDescriptor
 import java.io.IOException
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-class SavedMediaHandlingUserCase @Inject constructor(@ApplicationContext context: Context) {
+class SavedMediaHandlingUserCase @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
 
     private var resolver: ContentResolver = context.contentResolver
 
-    suspend fun saveMediaFile(mediaFile: MediaFile, onSaveCompleted: suspend () -> Unit) {
-        when (mediaFile) {
-            is ImageFile -> saveImageFile(mediaFile = mediaFile, onSaveCompleted = onSaveCompleted)
-            is VideoFile -> saveVideoFile(mediaFile = mediaFile, onSaveCompleted = onSaveCompleted)
-            is AudioFile -> saveAudioFile(mediaFile = mediaFile, onSaveCompleted = onSaveCompleted)
-            else -> {}
+    suspend fun saveMediaFile(mediaFile: MediaFile, onSaveCompleted: suspend () -> Unit): Boolean =
+        try {
+            when (mediaFile) {
+                is ImageFile -> saveImageFile(mediaFile = mediaFile, onSaveCompleted = onSaveCompleted)
+                is VideoFile -> saveVideoFile(mediaFile = mediaFile, onSaveCompleted = onSaveCompleted)
+                is AudioFile -> saveAudioFile(mediaFile = mediaFile, onSaveCompleted = onSaveCompleted)
+                else -> {}
+            }
+            true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            CrashReporter.recordException(e)
+            withContext(Dispatchers.Main) {
+                Toast.makeText(context, R.string.save_failed, Toast.LENGTH_LONG).show()
+            }
+            false
         }
-    }
 
     fun getSavedMediaFiles(): List<MediaInfo> {
         val result = getAllSavedMedia()
@@ -163,7 +179,7 @@ class SavedMediaHandlingUserCase @Inject constructor(@ApplicationContext context
 
             val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
             if (uri == null) {
-                return@withContext
+                throw IOException("MediaStore insert failed")
             }
 
             try {
@@ -187,7 +203,8 @@ class SavedMediaHandlingUserCase @Inject constructor(@ApplicationContext context
 
     suspend fun saveImageFile(mediaFile: ImageFile, onSaveCompleted: suspend () -> Unit) {
         withContext(Dispatchers.IO) {
-            val bitmap = uriToBitmap(mediaFile.uri) ?: return@withContext
+            val bitmap = uriToBitmap(mediaFile.uri)
+                ?: throw IOException("Could not read image")
 
             val timeInSeconds = System.currentTimeMillis() / 1000
 
@@ -209,7 +226,7 @@ class SavedMediaHandlingUserCase @Inject constructor(@ApplicationContext context
                 values
             )
             if (uri == null) {
-                return@withContext
+                throw IOException("MediaStore insert failed")
             }
 
             try {
@@ -217,13 +234,14 @@ class SavedMediaHandlingUserCase @Inject constructor(@ApplicationContext context
                     if (!bitmap.compress(Bitmap.CompressFormat.JPEG, 100, output)) {
                         throw IOException("Failed to write bitmap")
                     }
-                }
+                } ?: throw IOException("OutputStream is null")
 
                 values.clear()
                 values.put(MediaStore.MediaColumns.IS_PENDING, 0)
                 resolver.update(uri, values, null, null)
             } catch (e: Exception) {
                 resolver.delete(uri, null, null)
+                throw e
             }
 
             delay(400)
@@ -253,10 +271,11 @@ class SavedMediaHandlingUserCase @Inject constructor(@ApplicationContext context
                 videoContentValues
             )
             if (videoUri == null) {
-                return@withContext
+                throw IOException("MediaStore insert failed")
             }
 
             try {
+                // TODO: Check for the Space in Mobile
                 resolver.openOutputStream(videoUri)?.use { outputStream ->
                     resolver.openInputStream(mediaFile.uri)?.use { inputStream ->
                         inputStream.copyTo(outputStream)

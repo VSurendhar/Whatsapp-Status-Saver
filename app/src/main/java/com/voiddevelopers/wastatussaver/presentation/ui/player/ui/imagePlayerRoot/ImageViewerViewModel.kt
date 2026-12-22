@@ -128,9 +128,18 @@ class ImageViewerViewModel @Inject constructor(
         appAnalytics.trackMediaDownloadClicked(mediaFile.mediaType, DownloadSource.VIEWER)
         viewModelScope.launch {
             updateUiState { copy(downloadState = DownloadState.DOWNLOADING) }
-            statusMediaDownloadHandler.saveMediaFile(mediaFile) {
-                updateUiState { copy(downloadState = DownloadState.DOWNLOADED) }
-                appAnalytics.trackMediaDownloadCompleted(mediaFile.mediaType, DownloadSource.VIEWER)
+            val saved = statusMediaDownloadHandler.saveMediaFile(
+                mediaFile = mediaFile,
+                onSaveCompleted = {
+                    updateUiState { copy(downloadState = DownloadState.DOWNLOADED) }
+                    appAnalytics.trackMediaDownloadCompleted(
+                        mediaFile.mediaType,
+                        DownloadSource.VIEWER
+                    )
+                }
+            )
+            if (!saved) {
+                updateUiState { copy(downloadState = DownloadState.NOT_DOWNLOADED) }
             }
         }
     }

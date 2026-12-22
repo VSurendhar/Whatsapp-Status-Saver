@@ -147,10 +147,11 @@ class StatusesManagerUseCase @Inject constructor(
         return downloadedFiles.any { it.startsWith(baseName) }
     }
 
-    suspend fun saveMediaFile(mediaFile: MediaFile, onSaveCompleted: suspend () -> Unit = {}) {
-        statusMediaHandlingUserCase.saveMediaFile(
-            mediaFile = mediaFile,
-            onSaveCompleted = onSaveCompleted
-        )
-    }
+    suspend fun saveMediaFile(
+        mediaFile: MediaFile,
+        onSaveCompleted: suspend () -> Unit = {}
+    ): Boolean = statusMediaHandlingUserCase.saveMediaFile(
+        mediaFile = mediaFile,
+        onSaveCompleted = onSaveCompleted
+    )
 }
