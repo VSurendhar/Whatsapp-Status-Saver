@@ -1,12 +1,12 @@
 package com.voiddevelopers.wastatussaver.presentation.ui.player.ui
 
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.OptIn
+import androidx.core.content.IntentCompat
 import androidx.media3.common.util.UnstableApi
 import com.voiddevelopers.wastatussaver.core.analytics.PlayerSource
 import com.voiddevelopers.wastatussaver.domain.model.MediaInfo
@@ -35,13 +35,9 @@ class PlayerActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        mediaInfo = savedInstanceState?.getParcelable("mediaInfo") ?: run {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                intent.getParcelableExtra("mediaInfo", MediaInfo::class.java)
-            } else {
-                intent.getParcelableExtra("mediaInfo")
-            }
-        }
+        // IntentCompat, not the typed getParcelableExtra(): that one crashes on Android 13.
+        mediaInfo = savedInstanceState?.getParcelable("mediaInfo")
+            ?: IntentCompat.getParcelableExtra(intent, "mediaInfo", MediaInfo::class.java)
 
         setContent {
             WaStatusSaverTheme {

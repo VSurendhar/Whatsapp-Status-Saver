@@ -3,8 +3,8 @@ package com.voiddevelopers.wastatussaver.presentation.ui.player.ui.imagePlayerRo
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import androidx.core.content.FileProvider
+import androidx.core.content.IntentCompat
 import androidx.core.net.toUri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -58,11 +58,7 @@ class ImageViewerViewModel @Inject constructor(
 
     fun handleIntent(intent: Intent) {
         source = PlayerActivity.getSource(intent)
-        var mediaInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getParcelableExtra("mediaInfo", MediaInfo::class.java)
-        } else {
-            intent.getParcelableExtra("mediaInfo")
-        }
+        var mediaInfo = IntentCompat.getParcelableExtra(intent, "mediaInfo", MediaInfo::class.java)
         if (mediaInfo == null) return
         val prevMediaInfo = savedStateHandle.get<MediaInfo>(KEY_MEDIA_INFO)
         if (prevMediaInfo != null) {
