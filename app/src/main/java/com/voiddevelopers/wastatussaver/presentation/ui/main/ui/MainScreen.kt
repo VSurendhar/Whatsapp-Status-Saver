@@ -97,6 +97,7 @@ import coil.request.ImageRequest
 import com.voiddevelopers.wastatussaver.R
 import com.voiddevelopers.wastatussaver.core.analytics.PlayerSource
 import com.voiddevelopers.wastatussaver.core.analytics.StorageAccessDeniedReason
+import com.voiddevelopers.wastatussaver.core.crashlytics.CrashReporter
 import com.voiddevelopers.wastatussaver.data.utils.Constants
 import com.voiddevelopers.wastatussaver.data.utils.LifecycleAwareEventCallBacks
 import com.voiddevelopers.wastatussaver.data.utils.createColoredString
@@ -229,7 +230,18 @@ fun MainScreen(uiState: StateFlow<UiState?>, onEvent: (Event) -> Unit, navigate:
                         modifier = Modifier.padding(innerPadding),
                         pagerState = pagerState,
                         onEvent = onEvent,
-                        launchSafPermission = { launcher.launch(it) },
+                        launchSafPermission = {
+                            try {
+                                launcher.launch(it)
+                            } catch (e: ActivityNotFoundException) {
+                                CrashReporter.recordException(throwable = e)
+                                Toast.makeText(
+                                    context,
+                                    R.string.folder_picker_unavailable,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        },
                         uiState = state!!
                     )
                 }
